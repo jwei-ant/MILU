@@ -23,3 +23,9 @@ lm_eval/caching/.cache
 wandb
 examples/wandb
 .DS_STORE
+# GPT-5 evaluation test results (exclude from git)
+results_gpt5_*.json/
+lm_eval/tasks/milu/results_gpt5_*.json/
+lm_eval/tasks/milu/debug_gpt5_errors.json/
+gpt5_eval_*.log
+
