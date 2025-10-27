@@ -1,0 +1,22 @@
+dataset_path: ai4bharat/MILU
+dataset_kwargs:
+  token: true
+output_type: generate_until
+test_split: test
+fewshot_split: validation
+fewshot_config:
+  sampler: first_n
+doc_to_text: !function utils_milu_generative.doc_to_text_cot
+doc_to_target: !function utils_milu_generative.doc_to_target
+process_results: !function utils_milu_generative.process_results_gen_cot
+generation_kwargs:
+  max_gen_toks: 8192
+  temperature: 0.0
+  until:
+    - "\n\n"
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0

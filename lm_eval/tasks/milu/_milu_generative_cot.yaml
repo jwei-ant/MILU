@@ -1,0 +1,19 @@
+group: milu_generative_cot
+task:
+  - milu_generative_cot_English
+  - milu_generative_cot_Bengali
+  - milu_generative_cot_Hindi
+  - milu_generative_cot_Tamil
+  - milu_generative_cot_Telugu
+  - milu_generative_cot_Malayalam
+  - milu_generative_cot_Kannada
+  - milu_generative_cot_Marathi
+  - milu_generative_cot_Gujarati
+  - milu_generative_cot_Punjabi
+  - milu_generative_cot_Odia
+
+aggregate_metric_list:
+  - metric: acc
+    weight_by_size: True
+metadata:
+  version: 1.0
