@@ -135,15 +135,29 @@ class LocalChatCompletion(LocalCompletionsAPI):
         stop = gen_kwargs.pop("until", ["<|endoftext|>"])
         if not isinstance(stop, (list, tuple)):
             stop = [stop]
-        return {
+
+        # GPT-5 uses max_completion_tokens instead of max_tokens
+        max_tokens_key = "max_completion_tokens" if self.model == "gpt-5" else "max_tokens"
+
+        payload = {
             "messages": messages,
             "model": self.model,
-            "max_tokens": max_tokens,
-            "temperature": temperature,
-            "stop": stop[:4],
-            "seed": seed,
+            max_tokens_key: max_tokens,
             **gen_kwargs,
         }
+
+        # GPT-5 has limited parameter support compared to other models
+        if self.model != "gpt-5":
+            payload["stop"] = stop[:4]
+            payload["seed"] = seed
+            payload["temperature"] = temperature
+        else:
+            # GPT-5 only supports temperature=1.0 (default) and doesn't support stop/seed
+            # Only include temperature if it's not 0
+            if temperature != 0:
+                payload["temperature"] = temperature
+
+        return payload
 
     @staticmethod
     def parse_generations(outputs: Union[Dict, List[Dict]], **kwargs) -> List[str]:
