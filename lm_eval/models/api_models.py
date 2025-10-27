@@ -340,10 +340,19 @@ class TemplateAPI(TemplateLM):
                 )
             response.raise_for_status()
             return response.json()
-        except RetryError:
-            eval_logger.error(
-                "API request failed after multiple retries. Please check the API status."
+        except RetryError as e:
+            payload_info = self._create_payload(
+                self.create_message(messages),
+                generate=generate,
+                gen_kwargs=gen_kwargs,
+                seed=self._seed,
+                **kwargs,
             )
+            eval_logger.error(
+                f"API request failed after multiple retries. Please check the API status. Last error: {e}"
+            )
+            eval_logger.error(f"Failed payload (model): {payload_info.get('model', 'unknown')}")
+            eval_logger.error(f"Failed payload keys: {list(payload_info.keys())}")
             return None
 
     async def amodel_call(
