@@ -1,0 +1,5 @@
+dataset_name: Hindi
+include: _default_template_generative_yaml
+tag: milu-generative
+task: milu_generative_Hindi
+task_alias: milu_generative_Hindi

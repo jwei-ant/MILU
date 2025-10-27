@@ -1,0 +1,5 @@
+dataset_name: Gujarati
+include: _default_template_generative_yaml
+tag: milu-generative
+task: milu_generative_Gujarati
+task_alias: milu_generative_Gujarati

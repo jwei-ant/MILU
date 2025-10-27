@@ -1,0 +1,5 @@
+dataset_name: Malayalam
+include: _default_template_generative_yaml
+tag: milu-generative
+task: milu_generative_Malayalam
+task_alias: milu_generative_Malayalam

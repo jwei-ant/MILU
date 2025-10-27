@@ -1,0 +1,19 @@
+group: milu_generative
+task:
+  - milu_generative_English
+  - milu_generative_Bengali
+  - milu_generative_Hindi
+  - milu_generative_Tamil
+  - milu_generative_Telugu
+  - milu_generative_Malayalam
+  - milu_generative_Kannada
+  - milu_generative_Marathi
+  - milu_generative_Gujarati
+  - milu_generative_Punjabi
+  - milu_generative_Odia
+
+aggregate_metric_list:
+  - metric: acc
+    weight_by_size: True
+metadata:
+  version: 1.0
